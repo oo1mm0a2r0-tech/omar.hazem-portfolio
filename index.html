@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Omar's Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="" crossorigin="anonymous" />
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#071023;
+      --surface:#0b1220;
+      --muted:#9aa7bb;
+      --accent:#7c3aed;
+      --accent-2:#a78bfa;
+      --card: rgba(255,255,255,0.03);
+      --text:#e6eef8;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',system-ui,Arial;
+      background:linear-gradient(180deg,#071023 0%, #0f1724 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding-bottom:80px;
+    }
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:20px;}
+
+    header{position:sticky;top:0;z-index:1000;background:linear-gradient(180deg, rgba(7,16,35,0.85), rgba(7,16,35,0.75));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo-badge{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4c1d95);display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:18px;box-shadow:0 8px 24px rgba(124,58,237,0.16)}
+    .brand .title{font-weight:600;font-size:18px}
+    nav.main{display:flex;gap:12px;align-items:center}
+    nav.main a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:14px}
+    nav.main a:hover{color:var(--text);background:var(--glass)}
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:9px 12px;border-radius:999px;color:var(--text);cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:white;padding:9px 14px;font-weight:600}
+    .menu-toggle{display:none;background:transparent;border:0;color:var(--muted);font-size:20px}
+
+    .hero{display:flex;gap:24px;align-items:center;padding:48px 0}
+    .hero-left{flex:1}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,0.02);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .hero-title{font-size:32px;margin:0}
+    .tagline{color:var(--muted);margin-top:10px}
+    .hero-actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+
+    .hero-right{width:320px;flex-shrink:0}
+    .avatar{width:120px;height:120px;border-radius:14px;overflow:hidden;border:3px solid rgba(255,255,255,0.04)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    section{margin:28px 0}
+    h2{font-size:20px;margin-bottom:12px}
+
+    .about-grid{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+    .card{background:var(--surface);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .skills{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+    .skill{display:flex;align-items:center;gap:12px}
+    .skill .label{width:120px;color:var(--muted);font-size:14px}
+    .bar{height:10px;background:rgba(255,255,255,0.03);border-radius:999px;flex:1;overflow:hidden}
+    .bar > span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+
+    .filters{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+    .filter-btn{background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px 10px;border-radius:10px;color:var(--muted);cursor:pointer}
+    .filter-btn.active{background:rgba(255,255,255,0.02);color:var(--text)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .thumb{border-radius:10px;overflow:hidden}
+    .thumb img{width:100%;height:160px;object-fit:cover;display:block}
+
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,0.7);z-index:999;opacity:0;pointer-events:none;transition:opacity .18s}
+    .modal.open{opacity:1;pointer-events:auto}
+    .modal-content{background:var(--bg);padding:16px;border-radius:12px;max-width:900px;width:94%;border:1px solid rgba(255,255,255,0.03)}
+    .modal-content img{width:100%;height:320px;object-fit:cover;border-radius:8px}
+
+    .copy-list{display:flex;flex-direction:column;gap:12px}
+
+    .contact-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    form input, form textarea{background:transparent;border:1px solid rgba(255,255,255,0.05);padding:10px;border-radius:8px;color:var(--text);outline:none;width:100%;margin-bottom:10px}
+    textarea{min-height:120px}
+
+    footer{margin-top:30px;color:var(--muted);font-size:13px}
+
+    .row{display:flex;gap:12px;align-items:center}
+    .badge{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+
+    .to-top{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:12px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:white;cursor:pointer;box-shadow:0 10px 30px rgba(124,58,237,0.24);z-index:1000;display:none}
+
+    @media (max-width:900px){
+      .hero{flex-direction:column-reverse}
+      .about-grid,.contact-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      nav.main{display:none}
+      .menu-toggle{display:block}
+      .hero-right{width:100%}
+    }
+    @media (max-width:520px){
+      .grid{grid-template-columns:1fr}
+      .brand .title{display:none}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner" role="navigation" aria-label="Main">
+      <div class="brand">
+        <div class="logo-badge">OM</div>
+        <div>
+          <div class="title">Omar's Portfolio</div>
+          <div class="small" style="color:var(--muted);font-size:13px">Logo Design • Web Programming • Copywriting • Translation</div>
+        </div>
+      </div>
+
+      <nav class="main" aria-label="Main Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="actions">
+        <div class="row toggle" id="themeToggle" title="Toggle theme" style="cursor:pointer">
+          <div style="width:18px;height:18px;border-radius:999px;background:linear-gradient(90deg,#ffd166,#ef476f)"></div>
+          <div class="small" style="color:var(--muted)">Dark</div>
+        </div>
+        <a class="btn-primary" href="mailto:oo2mm00a1r0@gmail.com">Email me</a>
+        <button class="menu-toggle" id="menuBtn" aria-label="Toggle menu"><i class="fa fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="container hero" data-aos="fade-up">
+      <div class="hero-left">
+        <div class="hero-card" data-aos="fade-right">
+          <h1 class="hero-title">I design & build beautiful websites</h1>
+          <p class="tagline">I turn ideas into attractive designs and interfaces.</p>
+
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="scrollToId('portfolio')">See my work</button>
+            <button class="btn" onclick="scrollToId('about')">About me</button>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+
+          <div style="margin-top:14px" class="row">
+            <span class="badge">Static HTML/CSS/JS</span>
+            <span class="badge">Animations: AOS</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right" data-aos="fade-left">
+        <div class="card">
+          <div class="avatar">
+            <img src="assets/images/avatar.jpg" alt="Omar avatar" onerror="this.src='https://via.placeholder.com/320x320?text=Omar'">
+          </div>
+          <div style="margin-top:12px">
+            <div style="font-weight:600">Omar's</div>
+            <div class="small" style="color:var(--muted)">Designer • Web Developer • Copywriter</div>
+          </div>
+
+          <div style="margin-top:12px" class="small" aria-hidden>
+            <strong style="color:var(--muted)">Quick Links:</strong>
+            <div style="display:flex;gap:8px;margin-top:6px">
+              <a href="mailto:oo2mm00a1r0@gmail.com" class="small" style="color:var(--muted)">📧 Email</a>
+              <a href="#" class="small" style="color:var(--muted)">💼 LinkedIn</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about" class="container" data-aos="fade-up">
+      <h2>About</h2>
+      <div class="about-grid">
+        <div class="card" data-aos="fade-up">
+          <p>
+            Hi — I'm Omar. I design logos and build responsive websites. I enjoy turning simple ideas into clear visual identities and smooth user experiences.
+            I work on logo design, responsive front-end pages, and persuasive copywriting. I focus on clarity, performance and clean code.
+          </p>
+
+          <div class="skills">
+            <div class="skill"><div class="label">Logo Design</div><div class="bar"><span style="width:85%"></span></div></div>
+            <div class="skill"><div class="label">HTML / CSS</div><div class="bar"><span style="width:88%"></span></div></div>
+            <div class="skill"><div class="label">Copywriting</div><div class="bar"><span style="width:78%"></span></div></div>
+            <div class="skill"><div class="label">Translation</div><div class="bar"><span style="width:74%"></span></div></div>
+          </div>
+        </div>
+
+        <aside class="card" data-aos="fade-left">
+          <h3 style="margin:0 0 10px 0">Services</h3>
+          <ul style="padding-left:18px;margin:0;color:var(--muted)">
+            <li>Logo & brand identity</li>
+            <li>Responsive web pages</li>
+            <li>Copywriting & social content</li>
+            <li>English ⇄ Arabic translation</li>
+          </ul>
+          <div style="margin-top:12px">
+            <div class="small" style="color:var(--muted)">Tools (short)</div>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <span class="badge">Figma</span>
+              <span class="badge">VS Code</span>
+              <span class="badge">Canva</span>
+              <span class="badge">ChatGPT</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="portfolio" class="container" data-aos="fade-up">
+      <h2>Portfolio</h2>
+
+      <div class="filters" role="tablist" aria-label="Portfolio filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="logos">🖌️ Logos</button>
+        <button class="filter-btn" data-filter="web">💻 Web Projects</button>
+        <button class="filter-btn" data-filter="copy">✍️ Copywriting</button>
+        <button class="filter-btn" data-filter="trans">🌐 Translations</button>
+      </div>
+
+      <div class="grid" id="portfolioGrid">
+        <div class="thumb card" data-type="logos" data-title="Nestlit — Logo" data-desc="Logo & ID for Nestlit — Tools: Figma">
+          <img src="assets/images/logo1.jpg" alt="logo1" onerror="this.src='https://via.placeholder.com/600x400?text=Logo1'">
+        </div>
+
+        <div class="thumb card" data-type="logos" data-title="Fresh Foods — Logo" data-desc="Logo & tagline for Fresh Foods">
+          <img src="assets/images/logo2.jpg" alt="logo2" onerror="this.src='https://via.placeholder.com/600x400?text=Logo2'">
+        </div>
+
+        <div class="thumb card" data-type="logos" data-title="BikeBrand — Mark" data-desc="Minimal mark for bike brand">
+          <img src="assets/images/logo3.jpg" alt="logo3" onerror="this.src='https://via.placeholder.com/600x400?text=Logo3'">
+        </div>
+
+        <div class="thumb card" data-type="web" data-title="Fresh Foods — Landing" data-desc="Responsive landing page (HTML/CSS)">
+          <img src="assets/images/web1.jpg" alt="web1" onerror="this.src='https://via.placeholder.com/600x400?text=Web1'">
+        </div>
+
+        <div class="thumb card" data-type="web" data-title="Portfolio Template" data-desc="Portfolio responsive template">
+          <img src="assets/images/web2.jpg" alt="web2" onerror="this.src='https://via.placeholder.com/600x400?text=Web2'">
+        </div>
+
+        <div class="thumb card" data-type="copy" data-title="Fresh Foods — Tagline" data-desc="Taste the freshness in every bite!">
+          <img src="assets/images/copy1.jpg" alt="copy1" onerror="this.src='https://via.placeholder.com/600x400?text=Copy1'">
+        </div>
+
+        <div class="thumb card" data-type="trans" data-title="Translation — Arabic Sample" data-desc="Arabic translation sample (see translations section)">
+          <img src="assets/images/trans1.jpg" alt="trans1" onerror="this.src='https://via.placeholder.com/600x400?text=Trans1'">
+        </div>
+      </div>
+    </section>
+
+    <section id="copywriting" class="container" data-aos="fade-up">
+      <h2>Copywriting — Samples</h2>
+      <div class="copy-list">
+        <div class="card">
+          <h3 style="margin:0 0 8px 0">Fresh Foods — Tagline</h3>
+          <p style="white-space:pre-line;color:var(--muted)">
+Taste the freshness in every bite! 🌿
+From farm to table, we bring you the best nature has to offer.
+Pure, delicious, and full of life — that's Fresh Foods!
+Choose healthy. Choose Fresh Food
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px 0">Cycling Post (EN)</h3>
+          <p style="white-space:pre-line;color:var(--muted)">
+So I've been trying to get more active lately — and honestly, cycling changed the game for me 🚴‍♂️💨
+It's not just about fitness, it's freedom. That feeling when you hit the road early morning — pure energy!
+I started using my [brand name] bike a few weeks ago, and it's insane how smooth and lightweight it feels.
+Whether it's a quick ride or a long weekend trail, I'm hooked.
+If you've been thinking about getting into cycling… trust me, this is your sign! 🔥🚴‍♀️
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="translation" class="container" data-aos="fade-up">
+      <h2>Translations — نموذج ترجمة</h2>
+      <div class="card">
+        <h3>English → Arabic</h3>
+        <p style="white-space:pre-line;color:var(--muted)">
+بص يا جماعة، أنا بقالي فترة بحاول أتحرك أكتر، وبصراحة ركوب العجل غيّرلي كل حاجة 🚴‍♂️🔥
+الموضوع مش بس رياضة، دي حرية بجد!
+الإحساس وانت ماشي الصبح بدري والهوا في وشك... تحفة! 😍
+جبت عجلة من [اسم البراند] من كام أسبوع، وفعلاً خفيفة وسلسة جدًا، التجربة خرافية 💨
+سواء خروجة صغيرة أو مشوار طويل في الويك إند، أنا بقيت مدمنها 😂
+لو بتفكر تبدأ تركب عجل... اعتبر دي الإشارة اللي كنت مستنيها 😉🚴‍♀️
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="container" data-aos="fade-up">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <form class="card" id="contactForm" onsubmit="handleSend(event)">
+          <label>Name</label>
+          <input type="text" id="name" placeholder="Your name" required>
+          <label>Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+          <label>Message</label>
+          <textarea id="message" placeholder="Write your message..." required></textarea>
+          <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px">
+            <button type="submit" class="btn-primary">Send</button>
+            <div class="small" style="color:var(--muted)">Or contact: <a href="mailto:oo2mm00a1r0@gmail.com" style="color:var(--muted)">Gmail</a></div>
+          </div>
+          <div id="formMsg" style="margin-top:10px;color:lightgreen;display:none">Message sent (demo)</div>
+        </form>
+
+        <aside class="card">
+          <h3 style="margin:0 0 8px 0">Quick links</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+            <a href="mailto:oo2mm00a1r0@gmail.com" style="color:var(--muted)">📧 oo2mm00a1r0@gmail.com</a>
+            <a href="#" style="color:var(--muted)">💼 LinkedIn</a>
+            <a href="#" style="color:var(--muted)">🎨 Behance</a>
+            <a href="#" style="color:var(--muted)">📱 WhatsApp</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div>© <span id="year"></span> Omar's Portfolio</div>
+        <div class="small" style="color:var(--muted)">Built with HTML • CSS • JS</div>
+      </div>
+    </footer>
+  </main>
+
+  <div id="modal" class="modal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <h3 id="mTitle"></h3>
+      <img id="mImg" src="" alt="">
+      <p id="mDesc" style="color:var(--muted);margin-top:10px"></p>
+      <div style="text-align:right;margin-top:12px">
+        <button class="btn" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="to-top" id="toTop" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fa fa-chevron-up"></i>
+  </div>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({duration:700, once:true});
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn && menuBtn.addEventListener('click', ()=> {
+      const nav = document.querySelector('nav.main');
+      if(!nav) return;
+      nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+      nav.style.flexDirection = 'column';
+      nav.style.gap = '8px';
+      nav.style.padding = '10px';
+      nav.style.background = 'linear-gradient(180deg, rgba(7,16,35,0.95), rgba(7,16,35,0.95))';
+    });
+
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth'});
+    }
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#portfolioGrid .card');
+    filterBtns.forEach(btn=>{
+      btn.addEventListener('click', ()=> {
+        const f = btn.getAttribute('data-filter');
+        filterBtns.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        if(f === 'all'){ cards.forEach(c => c.style.display = 'block'); return; }
+        cards.forEach(c => {
+          c.getAttribute('data-type') === f ? c.style.display = 'block' : c.style.display = 'none';
+        });
+      });
+    });
+
+    const modal = document.getElementById('modal');
+    const mTitle = document.getElementById('mTitle');
+    const mImg = document.getElementById('mImg');
+    const mDesc = document.getElementById('mDesc');
+
+    document.querySelectorAll('#portfolioGrid .card').forEach(card=>{
+      card.addEventListener('click', ()=> {
+        mTitle.textContent = card.getAttribute('data-title') || 'Project';
+        mImg.src = card.querySelector('img').src;
+        mDesc.textContent = card.getAttribute('data-desc') || '';
+        modal.classList.add('open');
+      });
+    });
+
+    function closeModal(){ modal.classList.remove('open'); }
+
+    function handleSend(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){ alert('Please fill all fields'); return; }
+      const fm = document.getElementById('formMsg');
+      fm.style.display = 'block';
+      fm.textContent = 'Message sent (demo) — will not really send without integration';
+      setTimeout(()=> fm.style.display = 'none', 3000);
+      document.getElementById('contactForm').reset();
+    }
+
+    window.addEventListener('scroll', ()=> {
+      const toTop = document.getElementById('toTop');
+      if(window.scrollY > 300) toTop.style.display = 'flex'; else toTop.style.display = 'none';
+    });
+
+    const themeToggle = document.getElementById('themeToggle');
+    let dark = true;
+    themeToggle && themeToggle.addEventListener('click', ()=>{
+      dark = !dark;
+      if(!dark){
+        document.documentElement.style.setProperty('--bg','#f7fafc');
+        document.documentElement.style.setProperty('--surface','#ffffff');
+        document.documentElement.style.setProperty('--muted','#475569');
+        document.documentElement.style.setProperty('--text','#071023');
+        document.documentElement.style.setProperty('--glass','rgba(2,6,23,0.04)');
+        themeToggle.querySelector('.small').textContent = 'Light';
+      } else {
+        document.documentElement.style.setProperty('--bg','#071023');
+        document.documentElement.style.setProperty('--surface','#0b1220');
+        document.documentElement.style.setProperty('--muted','#9aa7bb');
+        document.documentElement.style.setProperty('--text','#e6eef8');
+        document.documentElement.style.setProperty('--glass','rgba(255,255,255,0.03)');
+        themeToggle.querySelector('.small').textContent = 'Dark';
+      }
+    });
+
+    window.addEventListener('keydown', (e)=> { if(e.key === 'Escape') closeModal(); });
+
+    document.querySelector('.filter-btn[data-filter="all"]').click();
+  </script>
+</body>
+</html>
